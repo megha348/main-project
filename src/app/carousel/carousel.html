@@ -1,0 +1,50 @@
+<div id="heroCarousel" class="carousel slide carousel-fade">
+
+  <!-- Slide Indicators -->
+  <div class="carousel-indicators" *ngIf="slides.length">
+    <button *ngFor="let slide of slides; let i = index"
+            type="button"
+            data-bs-target="#heroCarousel"
+            [attr.data-bs-slide-to]="i"
+            [class.active]="i === 0"
+            [attr.aria-current]="i === 0 ? 'true' : null"
+            [attr.aria-label]="'Slide ' + (i + 1)">
+    </button>
+  </div>
+
+  <div class="carousel-inner">
+
+    <!-- Dynamic Slides from API -->
+    <div *ngFor="let slide of slides; let i = index"
+         class="carousel-item" [class.active]="i === 0">
+       <img [src]="slide.poster || 'https://placehold.co/1200x600?text=No+Image'"
+         (error)="onImgError($event)"
+         class="d-block w-100 carousel-img"
+         alt="{{ slide.title }} banner"
+         draggable="false">
+
+      <div class="carousel-caption custom-caption">
+        <span class="genre-tag" *ngIf="slide.tagline">{{ slide.tagline }}</span>
+        <h1>{{ slide.title }}</h1>
+        <p class="tagline-text" *ngIf="slide.plot">{{ slide.plot | slice:0:140 }}...</p>
+
+        <div class="hero-buttons">
+          <button class="btn btn-warning btn-lg" (click)="openTrailer(slide)">
+            <i class="bi bi-play-fill"></i> Watch Trailer
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" *ngIf="slides.length > 1">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" *ngIf="slides.length > 1">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+</div>

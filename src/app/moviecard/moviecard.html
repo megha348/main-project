@@ -1,0 +1,30 @@
+<div class="movie-card-container glass-panel animate-fade-in" (click)="openDetails(item)" role="link" tabindex="0">
+  <div class="poster-container">
+        <img [src]="item.poster || 'https://placehold.co/500x750?text=No+Image'" 
+          (error)="onImgError($event)"
+         class="movie-poster" 
+         alt="{{ item.title }} poster"
+         draggable="false">
+    <div class="rating-badge" *ngIf="item.rated">
+      <span>{{ item.rated }}</span>
+    </div>
+  </div>
+  <div class="card-info">
+    <h5 class="movie-title" [title]="item.title">{{ item.title }}</h5>
+    
+    <div class="meta-row">
+      <span class="movie-year"><i class="bi bi-calendar3"></i> {{ item.year }}</span>
+      <span class="movie-genre" *ngIf="item.genre" [title]="item.genre">{{ item.genre }}</span>
+    </div>
+    <div class="button-row">
+      <button (click)="openDetails(item); $event.stopPropagation()" class="btn btn-warning btn-sm flex-fill">
+        <i class="bi bi-info-circle"></i> View Details
+      </button>
+      <button (click)="addToWatchlist(item); $event.stopPropagation()" class="btn btn-outline-light btn-sm ms-2" title="Add to Watchlist">
+        <i class="bi bi-plus-lg"></i>
+      </button>
+    </div>
+  </div>
+  
+
+

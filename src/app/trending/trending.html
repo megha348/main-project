@@ -1,0 +1,113 @@
+<div class="trending-page animate-fade-in">
+  <div class="container">
+    
+    <!-- Title -->
+    <div class="header text-center mb-4">
+      <h1>🔥 Trending Movies</h1>
+      <p class="subtitle">See what films are popular today, this week, and this month.</p>
+    </div>
+
+    <!-- Filters Row -->
+    <div class="filters-container text-center mb-4">
+      <div class="btn-group period-pills" role="group">
+        <button type="button" 
+                class="btn period-pill-btn" 
+                [class.active]="selectedPeriod==='day'" 
+                (click)="setPeriod('day')">
+          <i class="bi bi-brightness-high"></i> Today
+        </button>
+        <button type="button" 
+                class="btn period-pill-btn" 
+                [class.active]="selectedPeriod==='week'" 
+                (click)="setPeriod('week')">
+          <i class="bi bi-calendar-event"></i> This Week
+        </button>
+        <button type="button" 
+                class="btn period-pill-btn" 
+                [class.active]="selectedPeriod==='month'" 
+                (click)="setPeriod('month')">
+          <i class="bi bi-calendar-range"></i> This Month
+        </button>
+      </div>
+    </div>
+
+    <!-- Grid Layout -->
+    <div class="trending-grid">
+      <div class="trending-card glass-panel" *ngFor="let movie of filtered; let i = index">
+        <!-- Rank Overlay Badge -->
+        <div class="rank-badge">#{{ i + 1 }}</div>
+        
+        <div class="poster-box">
+          <img [src]="movie.poster || 'https://placehold.co/500x750?text=No+Image'" 
+            (error)="onImgError($event)"
+               class="card-img-top" 
+               alt="{{movie.title}} poster"
+               draggable="false">
+        </div>
+
+        <div class="card-body-custom">
+          <h5 class="trending-card-title">{{movie.title}}</h5>
+          <p class="trending-meta-text">{{movie.genre || ''}} • {{movie.year}}</p>
+          <p class="trending-plot-short">{{movie.plot ? (movie.plot | slice:0:100) + '...' : 'No description available.'}}</p>
+          <div class="trending-card-actions">
+            <button class="btn btn-warning btn-sm flex-fill" (click)="openTrailer(movie)">
+              <i class="bi bi-play-fill"></i> Teaser
+            </button>
+            <button class="btn btn-primary btn-sm ms-2" (click)="viewDetails(movie)">
+              <i class="bi bi-info-circle"></i> Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Selected Detail Panel (Drawer style) -->
+    <div *ngIf="selectedMovie" class="selected-detail-panel glass-panel mt-5">
+      <div class="detail-header-row">
+        <div class="detail-poster-wrapper">
+          <img *ngIf="selectedMovie.poster" 
+            [src]="selectedMovie.poster" 
+            (error)="onImgError($event)"
+               class="detail-poster-img" 
+               alt="{{selectedMovie.title}} poster"
+               draggable="false">
+        </div>
+        <div class="detail-meta-info">
+          <h2>{{selectedMovie.title}}</h2>
+          <div class="detail-pills mb-3">
+            <span class="badge badge-year" *ngIf="selectedMovie.year">{{selectedMovie.year}}</span>
+            <span class="badge badge-runtime" *ngIf="selectedMovie.runtime"><i class="bi bi-clock"></i> {{selectedMovie.runtime}}</span>
+            <span class="badge badge-rated" *ngIf="selectedMovie.rated">{{selectedMovie.rated}}</span>
+          </div>
+          <p><strong>Genre:</strong> {{selectedMovie.genre}}</p>
+          <p><strong>Director:</strong> {{selectedMovie.director}}</p>
+          <p><strong>Writer:</strong> {{selectedMovie.writer}}</p>
+          <p><strong>Actors:</strong> {{selectedMovie.actors}}</p>
+          <p *ngIf="selectedMovie.imdbID"><strong>IMDB Link:</strong> 
+            <a [href]="'https://www.imdb.com/title/' + selectedMovie.imdbID" target="_blank" class="imdb-link">
+              {{selectedMovie.imdbID}} <i class="bi bi-box-arrow-up-right"></i>
+            </a>
+          </p>
+          <p *ngIf="selectedMovie.teaserWatch" class="mt-3">
+            <a [href]="selectedMovie.teaserWatch" target="_blank" class="btn btn-danger">
+              <i class="bi bi-youtube"></i> Watch on YouTube
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="detail-plot-full mt-4">
+        <h3>Overview</h3>
+        <p>{{selectedMovie.plot}}</p>
+      </div>
+
+      <div *ngIf="teaserUrl" class="teaser-embed-box mt-4">
+        <h3>Teaser Video</h3>
+        <div class="iframe-wrapper">
+          <iframe [src]="teaserUrl" width="100%" height="450" frameborder="0" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

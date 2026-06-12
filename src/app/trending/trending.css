@@ -1,0 +1,254 @@
+/* Trending page Styles */
+.trending-page {
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(circle at 50% 0%, rgba(30, 30, 42, 0.15) 0%, rgba(6, 6, 9, 0) 75%);
+  min-height: 100vh;
+  padding: 50px 0;
+}
+
+.trending-page h1 {
+  background: linear-gradient(to right, #ffffff 30%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2.8rem;
+  font-weight: 800;
+}
+
+.trending-page .subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+
+/* Period Pills Filter group */
+.period-pills {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  padding: 4px;
+  border-radius: 30px !important;
+}
+
+.period-pill-btn {
+  background: transparent !important;
+  border: none !important;
+  color: var(--color-text-muted) !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 20px !important;
+  border-radius: 25px !important;
+  transition: var(--transition-smooth) !important;
+}
+
+.period-pill-btn:hover {
+  color: #ffffff !important;
+  transform: none !important;
+}
+
+.period-pill-btn.active {
+  background-color: var(--color-gold) !important;
+  color: #000000 !important;
+  box-shadow: 0 4px 12px var(--color-gold-glow);
+}
+
+/* Trending Grid Layout */
+.trending-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.trending-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.trending-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--glass-border-gold);
+}
+
+/* Poster and Zoom */
+.poster-box {
+  position: relative;
+  width: 100%;
+  padding-top: 145%;
+  background: #09090c;
+  overflow: hidden;
+}
+
+.poster-box img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.trending-card:hover .poster-box img {
+  transform: scale(1.05);
+}
+
+/* Rank Badge top-left overlay */
+.rank-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--color-crimson);
+  color: #ffffff;
+  z-index: 10;
+  padding: 6px 12px;
+  font-weight: 800;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 10px rgba(229, 9, 20, 0.4);
+}
+
+/* Card Body Area */
+.card-body-custom {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+  background: linear-gradient(180deg, rgba(20, 20, 27, 0) 0%, rgba(20, 20, 27, 0.85) 100%);
+}
+
+.trending-card-title {
+  color: #ffffff;
+  font-size: 1.1rem;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trending-meta-text {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.trending-plot-short {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 4px 0 12px 0;
+  min-height: 48px;
+}
+
+.trending-card-actions {
+  display: flex;
+  margin-top: auto;
+}
+
+.trending-card-actions button {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* Expanded Detail panel below */
+.selected-detail-panel {
+  padding: 30px;
+  margin-top: 50px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+}
+
+.detail-header-row {
+  display: flex;
+  gap: 30px;
+}
+
+.detail-poster-wrapper {
+  flex-shrink: 0;
+  width: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-poster-img {
+  width: 100%;
+  display: block;
+}
+
+.detail-meta-info {
+  flex-grow: 1;
+}
+
+.detail-meta-info h2 {
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.detail-meta-info p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+}
+
+.detail-meta-info strong {
+  color: #ffffff;
+}
+
+.detail-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.imdb-link {
+  color: var(--color-gold);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.imdb-link:hover {
+  text-shadow: 0 0 8px var(--color-gold-glow);
+}
+
+.detail-plot-full h3,
+.teaser-embed-box h3 {
+  font-size: 1.25rem;
+  color: var(--color-gold);
+  margin-bottom: 12px;
+}
+
+.detail-plot-full p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.iframe-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.iframe-wrapper iframe {
+  display: block;
+}
+
+/* Responsive adjustment */
+@media (max-width: 767.98px) {
+  .detail-header-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .detail-poster-wrapper {
+    width: 150px;
+  }
+  .detail-pills {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,28 @@
+<div class="movies-page animate-fade-in">
+  <div class="container">
+    <!-- Header -->
+    <div class="header text-center mb-5">
+      <h1>🎬 Browse Movies</h1>
+      <p class="subtitle">Explore, search, and track your favorite films. Watch trailers, read details, and build your personalized watchlist.</p>
+    </div>
+
+    <!-- Movies Grid -->
+    <div class="row g-4">
+      <ng-container *ngIf="filteredData && filteredData.length; else noItems">
+        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 d-flex align-items-stretch" *ngFor="let item of filteredData; trackBy: trackById">
+          <div class="movie-card-wrapper w-100">
+            <app-moviecard [item]="item" class="h-100"></app-moviecard>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #noItems>
+        <div class="col-12 text-center my-5 py-5 empty-movies-state">
+          <div class="empty-icon"><i class="bi bi-camera-reels"></i></div>
+          <h3 class="mt-3">No movies found</h3>
+          <p>Try searching for a different title or clearing the search filter.</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

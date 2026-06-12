@@ -1,0 +1,103 @@
+/* Sticky Glassmorphic Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(6, 6, 9, 0.75) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  transition: var(--transition-smooth);
+}
+
+/* Brand Logo */
+.navbar-brand {
+  color: var(--color-gold) !important;
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+}
+
+.navbar-brand:hover {
+  text-shadow: 0 0 10px var(--color-gold-glow);
+  transform: scale(1.02);
+}
+
+/* Nav Links */
+.nav-link {
+  color: var(--color-text-muted) !important;
+  font-weight: 500;
+  padding: 8px 16px !important;
+  border-radius: 6px;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.nav-link:hover {
+  color: var(--color-text-main) !important;
+}
+
+/* Cool Hover Underline Effect */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background-color: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Active Link State */
+.active-link {
+  color: var(--color-gold) !important;
+}
+
+.active-link::after {
+  transform: scaleX(1) !important;
+}
+
+/* Glassmorphic Search Box */
+.search-box {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--color-text-main) !important;
+  font-size: 0.9rem;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  transition: var(--transition-smooth) !important;
+}
+
+.search-box::placeholder {
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.search-box:focus {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: var(--color-gold) !important;
+  box-shadow: 0 0 12px var(--color-gold-glow) !important;
+  outline: none !important;
+}
+
+/* Responsive collapse background */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background: var(--bg-secondary);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 15px;
+    border: 1px solid var(--glass-border);
+  }
+}

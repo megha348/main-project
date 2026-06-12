@@ -1,0 +1,57 @@
+/* Movies Listing Page styles */
+.movies-page {
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(circle at 50% 0%, rgba(30, 30, 42, 0.15) 0%, rgba(6, 6, 9, 0) 75%);
+  min-height: 100vh;
+  padding: 50px 0;
+}
+
+/* Header & Subtitle Typography */
+.header h1 {
+  color: var(--color-text-main);
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(to right, #ffffff 30%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header .subtitle {
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+/* Equal Height Wrap */
+.movie-card-wrapper {
+  height: 100%;
+  transition: var(--transition-smooth);
+}
+
+.movie-card-wrapper app-moviecard {
+  display: block;
+  height: 100%;
+}
+
+/* Empty Search Results UI */
+.empty-movies-state {
+  color: var(--color-text-muted);
+  background: var(--bg-card);
+  border: 1px dashed var(--glass-border);
+  border-radius: 16px;
+  padding: 40px;
+}
+
+.empty-icon {
+  font-size: 3.5rem;
+  color: var(--color-gold);
+  margin-bottom: 10px;
+  opacity: 0.85;
+}
+
+.empty-movies-state h3 {
+  color: var(--color-text-main);
+  font-weight: 600;
+}

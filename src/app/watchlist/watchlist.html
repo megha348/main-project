@@ -1,0 +1,68 @@
+<div class="watchlist-page animate-fade-in">
+  <div class="container">
+    
+    <!-- Title -->
+    <div class="header text-center mb-5">
+      <h1>🎬 My Watchlist</h1>
+      <p class="subtitle">Your private collection of movies to watch next.</p>
+    </div>
+
+    <!-- If movies exist -->
+    <div *ngIf="watchlist.length > 0; else emptyState">
+      <div class="row g-4">
+        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 d-flex align-items-stretch" *ngFor="let movie of watchlist; let i = index">
+          <div class="watchlist-card glass-panel w-100 animate-fade-in">
+            <!-- Poster -->
+            <div class="poster-container">
+                  <img [src]="movie.poster || 'https://placehold.co/500x750?text=No+Image'" 
+                    (error)="onImgError($event)"
+                   class="watchlist-image"
+                   alt="{{ movie.title }} poster"
+                   draggable="false">
+              <div class="rating-badge" *ngIf="movie.rated">{{ movie.rated }}</div>
+            </div>
+
+            <!-- Info -->
+            <div class="watchlist-info">
+              <h5 class="watchlist-title" [title]="movie.title">{{ movie.title }}</h5>
+              <p class="watchlist-meta-text">⭐ {{ movie.rating || movie.imdbRating || 'N/A' }}</p>
+
+              <!-- Buttons -->
+              <div class="watchlist-actions mt-auto">
+                <button class="btn btn-warning btn-sm flex-fill" (click)="openTrailer(movie)">
+                  <i class="bi bi-play-fill"></i> Trailer
+                </button>
+                <button class="btn btn-danger btn-sm ms-2" (click)="removeFromWatchlist(i)" title="Remove from Watchlist">
+                  <i class="bi bi-trash3"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <ng-template #emptyState>
+      <div class="watchlist-empty-state text-center my-5 py-5 glass-panel">
+        <div class="empty-icon"><i class="bi bi-heartbreak"></i></div>
+        <h3>Your watchlist is empty</h3>
+        <p class="mb-4">Explore movies and add them to your list to watch later.</p>
+        <button class="btn btn-warning" (click)="browseMovies()">
+          <i class="bi bi-search"></i> Browse Movies
+        </button>
+      </div>
+    </ng-template>
+
+    <!-- Trailer Popup -->
+    <div *ngIf="selectedTrailer" class="trailer-popup animate-fade-in" (click)="closeTrailer()">
+      <div class="popup-content glass-panel" (click)="$event.stopPropagation()">
+        <iframe [src]="selectedTrailer" width="100%" height="450" frameborder="0" allowfullscreen></iframe>
+        <button class="btn btn-danger mt-3 w-100" (click)="closeTrailer()">
+          <i class="bi bi-x-lg"></i> Close
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,273 @@
+<div class="movie-detail-container animate-fade-in">
+
+  <div class="container">
+
+
+    <div class="movie-detail glass-panel" *ngIf="movie?.title">
+
+
+      <div class="movie-header-row">
+
+
+        <!-- Poster -->
+
+        <div class="poster-col">
+
+          <div class="poster-wrapper">
+
+            <img
+              [src]="movie.poster || 'https://placehold.co/500x750?text=No+Image'"
+              (error)="onImgError($event)"
+              class="movie-detail-poster"
+              [alt]="movie.title"
+              draggable="false">
+
+          </div>
+
+        </div>
+
+
+
+
+
+        <!-- Details -->
+
+        <div class="info-col">
+
+
+          <h1 class="movie-title">
+
+            {{ movie.title }}
+
+          </h1>
+
+
+
+
+
+          <div class="movie-badges mb-3">
+
+
+            <span class="badge badge-year" *ngIf="movie.year">
+
+              <i class="bi bi-calendar3"></i>
+
+              {{ movie.year }}
+
+            </span>
+
+
+
+
+            <span class="badge badge-rated" *ngIf="movie.rated">
+
+              {{ movie.rated }}
+
+            </span>
+
+
+
+
+            <span class="badge badge-runtime" *ngIf="movie.runtime">
+
+              <i class="bi bi-clock"></i>
+
+              {{ movie.runtime }}
+
+            </span>
+
+
+
+
+            <span class="badge bg-success" *ngIf="movie.imdbRating">
+
+              ⭐ {{ movie.imdbRating }}
+
+            </span>
+
+
+          </div>
+
+
+
+
+
+
+
+          <div class="meta-details">
+
+
+            <p *ngIf="movie.genre">
+              <strong>Genre:</strong> {{ movie.genre }}
+            </p>
+
+
+            <p *ngIf="movie.released">
+              <strong>Released:</strong> {{ movie.released }}
+            </p>
+
+
+            <p *ngIf="movie.director">
+              <strong>Director:</strong> {{ movie.director }}
+            </p>
+
+
+            <p *ngIf="movie.writer">
+              <strong>Writer:</strong> {{ movie.writer }}
+            </p>
+
+
+            <p *ngIf="movie.actors">
+              <strong>Actors:</strong> {{ movie.actors }}
+            </p>
+
+
+            <p *ngIf="movie.language">
+              <strong>Language:</strong> {{ movie.language }}
+            </p>
+
+
+            <p *ngIf="movie.country">
+              <strong>Country:</strong> {{ movie.country }}
+            </p>
+
+
+            <p *ngIf="movie.awards">
+              <strong>Awards:</strong> {{ movie.awards }}
+            </p>
+
+
+            <p *ngIf="movie.boxOffice">
+              <strong>Box Office:</strong> {{ movie.boxOffice }}
+            </p>
+
+
+
+            <p *ngIf="movie.imdbId">
+
+              <strong>IMDb:</strong>
+
+              <a
+              [href]="'https://www.imdb.com/title/' + movie.imdbId"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-warning">
+
+              View on IMDb
+
+              </a>
+
+            </p>
+
+
+          </div>
+
+
+
+
+
+
+
+          <!-- Overview -->
+
+          <div class="plot-box my-4" *ngIf="movie.plot">
+
+
+            <h5>
+              Overview
+            </h5>
+
+
+            <p>
+
+              {{ movie.plot }}
+
+            </p>
+
+
+          </div>
+
+
+
+
+
+
+
+
+
+          <!-- Buttons -->
+
+
+          <div class="movie-actions-row">
+
+
+            <button
+            class="btn btn-warning"
+            (click)="addToWatchlist(movie)">
+
+
+              <i class="bi bi-plus-lg"></i>
+
+              Watchlist
+
+
+            </button>
+
+
+
+
+
+
+
+            <button
+            class="btn btn-danger ms-2"
+            (click)="openTrailer(movie)">
+
+
+              <i class="bi bi-youtube"></i>
+
+              Watch Trailer
+
+
+            </button>
+
+
+
+
+
+
+
+            <button
+            class="btn btn-primary ms-2"
+            (click)="goBack()">
+
+
+              <i class="bi bi-arrow-left"></i>
+
+              Back
+
+
+            </button>
+
+
+
+          </div>
+
+
+
+
+        </div>
+
+
+
+      </div>
+
+
+
+    </div>
+
+
+  </div>
+
+
+</div>

@@ -1,1 +1,158 @@
-/* You can add global styles to this file, and also import other style files */
+/* Core Cinematic Design Tokens */
+:root {
+  --bg-primary: #060609;
+  --bg-secondary: #0d0d12;
+  --bg-card: rgba(20, 20, 27, 0.65);
+  --bg-card-hover: rgba(30, 30, 40, 0.8);
+  --color-text-main: #ffffff;
+  --color-text-muted: #9fa2b4;
+  --color-gold: #ffc107;
+  --color-gold-glow: rgba(255, 193, 7, 0.25);
+  --color-crimson: #e50914;
+  --color-crimson-glow: rgba(229, 9, 20, 0.3);
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(255, 255, 255, 0.15);
+  --glass-border-gold: rgba(255, 193, 7, 0.3);
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+}
+
+/* Global Elements styling */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary) !important;
+  color: var(--color-text-main) !important;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252532;
+  border-radius: 4px;
+  border: 1px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Overriding Bootstrap Default Buttons to Cinema Style */
+.btn {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 18px;
+  transition: var(--transition-smooth) !important;
+}
+
+.btn-warning {
+  background-color: var(--color-gold) !important;
+  border-color: var(--color-gold) !important;
+  color: #000000 !important;
+}
+
+.btn-warning:hover {
+  background-color: #e5ac00 !important;
+  border-color: #e5ac00 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--color-gold-glow);
+}
+
+.btn-primary {
+  background-color: #242530 !important;
+  border-color: var(--glass-border) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover {
+  background-color: #353648 !important;
+  border-color: var(--glass-border-hover) !important;
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background-color: var(--color-crimson) !important;
+  border-color: var(--color-crimson) !important;
+  color: #ffffff !important;
+}
+
+.btn-danger:hover {
+  background-color: var(--color-crimson-hover) !important;
+  border-color: var(--color-crimson-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--color-crimson-glow);
+}
+
+.btn-outline-light {
+  border-color: var(--glass-border) !important;
+  background-color: transparent !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: #ffffff !important;
+}
+
+.btn-outline-secondary {
+  border-color: var(--glass-border) !important;
+  color: var(--color-text-muted) !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-secondary:hover {
+  border-color: var(--color-text-main) !important;
+  color: var(--color-text-main) !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

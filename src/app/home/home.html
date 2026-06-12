@@ -1,0 +1,405 @@
+<app-carousel
+  *ngIf="carouselSlides && carouselSlides.length > 0"
+  [slides]="carouselSlides">
+</app-carousel>
+
+
+<div class="home-sections-container">
+
+
+<!-- TRENDING -->
+
+<section class="section animate-fade-in">
+
+<div class="container">
+
+<h2 class="section-title">
+<i class="bi bi-fire text-danger"></i>
+Trending Movies
+</h2>
+
+
+<div class="row g-4">
+
+
+<div
+class="col-xl-3 col-lg-4 col-md-6 col-sm-12"
+*ngFor="let movie of trendingMovies">
+
+
+<div
+class="home-movie-card glass-panel"
+(click)="viewDetails(movie)">
+
+
+
+<div class="poster-container">
+
+
+<img
+
+[src]="movie.poster || 'https://placehold.co/500x750?text=No+Image'"
+
+(error)="onImgError($event,movie.title)"
+
+class="movie-image"
+
+[alt]="movie.title">
+
+
+<div class="rating-badge">
+
+⭐ {{movie.rating}}
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="movie-info">
+
+
+<h5>
+
+{{movie.title}}
+
+</h5>
+
+
+
+
+
+<button
+
+class="btn btn-warning btn-sm w-100"
+
+(click)="openTrailer(movie); $event.stopPropagation()">
+
+
+<i class="bi bi-play-fill"></i>
+
+Watch Trailer
+
+
+</button>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+
+<!-- TOP RATED -->
+
+
+<section class="section dark">
+
+
+<div class="container">
+
+
+<h2 class="section-title">
+
+
+<i class="bi bi-star-fill text-warning"></i>
+
+
+Top Rated
+
+
+</h2>
+
+
+
+
+<div class="scroll-container">
+
+
+<div
+
+class="scroll-card glass-panel"
+
+*ngFor="let movie of topRatedMovies"
+
+(click)="viewDetails(movie)">
+
+
+
+<img
+
+[src]="movie.poster || 'https://placehold.co/150x225?text=No+Image'"
+
+(error)="onImgError($event,movie.title)"
+
+>
+
+
+<p>
+
+{{movie.title}}
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- GENRE -->
+
+
+<section class="section">
+
+
+<div class="container">
+
+
+<h2 class="section-title">
+
+
+<i class="bi bi-tags-fill text-info"></i>
+
+
+Browse by Genre
+
+
+</h2>
+
+
+
+
+<div class="genres-row">
+
+
+<button
+
+*ngFor="let genre of genres"
+
+[class.active]="genre===activeGenre"
+
+(click)="filterByGenre(genre)"
+
+class="genre-pill-btn">
+
+
+{{genre}}
+
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- LATEST -->
+
+
+<section class="section dark">
+
+
+<div class="container">
+
+
+<h2 class="section-title">
+
+
+<i class="bi bi-film"></i>
+
+
+Latest Releases
+
+
+</h2>
+
+
+
+
+
+<div class="row">
+
+
+<div
+
+class="col-lg-2 col-md-3 col-6"
+
+*ngFor="let movie of latestMovies">
+
+
+
+<div
+
+class="latest-card"
+
+(click)="viewDetails(movie)">
+
+
+
+<img
+
+[src]="movie.poster || 'https://placehold.co/150x225?text=No+Image'"
+
+(error)="onImgError($event,movie.title)"
+
+class="movie-image-small">
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- TRAILER POPUP -->
+
+
+<div
+
+class="trailer-popup"
+
+*ngIf="selectedTrailer"
+
+(click)="closeTrailer()">
+
+
+
+
+
+<div
+
+class="popup-content glass-panel"
+
+(click)="$event.stopPropagation()">
+
+
+
+
+
+
+<iframe
+
+
+[src]="selectedTrailer"
+
+
+width="100%"
+
+
+height="450"
+
+
+frameborder="0"
+
+
+allow="autoplay; encrypted-media; picture-in-picture"
+
+
+allowfullscreen>
+
+
+</iframe>
+
+
+
+
+
+
+<button
+
+class="btn btn-danger mt-3 w-100"
+
+(click)="closeTrailer()">
+
+
+
+<i class="bi bi-x-lg"></i>
+
+
+Close
+
+
+</button>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+</div>
